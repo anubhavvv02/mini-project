@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Book hourly football turfs, box cricket arenas, indoor badminton courts, and floodlit pickleball clubs across Indore." />
+  <title>TurfSlot — Indore Turf &amp; Ground Booking</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+  <!-- Sticky Top Bar -->
+  <header class="sticky top-0 z-30 border-b border-[var(--border)] header-blur backdrop-blur">
+    <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="brand-badge inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2.5"></rect>
+            <line x1="12" y1="4" x2="12" y2="20"></line>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </span>
+        <div class="min-w-0">
+          <div class="truncate text-sm font-bold tracking-tight text-[var(--foreground)]">TurfSlot</div>
+          <div class="truncate text-xs text-[var(--muted-foreground)]">Indore turf &amp; ground booking</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="myBookingsBtn" type="button" class="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] transition hover:border-[var(--primary)]">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>My Bookings</span>
+          <span id="bookingCountBadge" class="hidden inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--primary)] px-1.5 text-xs font-bold text-[var(--primary-foreground)] tabular-nums">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 pb-24 pt-5 sm:px-6 sm:pt-7 space-y-6">
+    <!-- Hero Banner -->
+    <section class="stadium-hero rounded-3xl border border-white/15 p-5 sm:p-8 lg:p-9 grid gap-6 lg:grid-cols-12 lg:items-center text-white">
+      <div class="space-y-4 lg:col-span-7">
+        <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl sm:leading-[1.08]">
+          Book your next turf slot in under a minute.
+        </h1>
+        <p class="max-w-xl text-sm leading-relaxed text-emerald-50/85">
+          Check hourly availability across Indore football turfs, box cricket arenas, indoor badminton courts, and floodlit pickleball clubs. Use <span class="promo-chip inline-block rounded px-1.5 py-0.5 text-xs font-extrabold tracking-wide">FIRST10</span> for 10% off.
+        </p>
+
+        <!-- Compact Quick Filter Bar -->
+        <div class="grid grid-cols-1 gap-2 rounded-2xl border border-white/40 bg-[var(--card)] p-2.5 text-[var(--foreground)] shadow-2xl sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)_minmax(0,1.1fr)_auto] sm:items-end">
+          <label class="block px-2 py-1">
+            <span class="block text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Sport</span>
+            <select id="quickSport" class="mt-0.5 w-full bg-transparent text-sm font-semibold text-[var(--foreground)] outline-none">
+              <option value="all" class="bg-[var(--card)]">All sports</option>
+              <option value="football" class="bg-[var(--card)]">Football</option>
+              <option value="cricket" class="bg-[var(--card)]">Box Cricket</option>
+              <option value="badminton" class="bg-[var(--card)]">Badminton</option>
+              <option value="pickleball" class="bg-[var(--card)]">Pickleball</option>
+            </select>
+          </label>
+          <label class="block border-t border-[var(--card-border)] px-2 py-1 sm:border-l sm:border-t-0">
+            <span class="block text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Date</span>
+            <select id="quickDate" class="mt-0.5 w-full bg-transparent text-sm font-semibold text-[var(--foreground)] outline-none"></select>
+          </label>
+          <label class="block border-t border-[var(--card-border)] px-2 py-1 sm:border-l sm:border-t-0">
+            <span class="block text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Time window</span>
+            <select id="quickTime" class="mt-0.5 w-full bg-transparent text-sm font-semibold text-[var(--foreground)] outline-none">
+              <option value="all" class="bg-[var(--card)]">Any time</option>
+              <option value="morning" class="bg-[var(--card)]">Morning (6–12)</option>
+              <option value="afternoon" class="bg-[var(--card)]">Afternoon (12–5)</option>
+              <option value="evening" class="bg-[var(--card)]">Evening (5–11)</option>
+            </select>
+          </label>
+          <button id="quickSearchBtn" type="button" class="cta-emerald rounded-xl px-5 py-2.5 text-sm font-bold">
+            Check Slots
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="hero-frame relative overflow-hidden rounded-2xl border border-white/20 bg-emerald-950 aspect-[16/9]">
+          <img id="heroPreviewImg" src="images/dugout.jpg" alt="Modern 7v7 football turf arena at golden hour" class="h-full w-full object-cover" />
+          <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3.5 text-white">
+            <div class="min-w-0">
+              <div class="truncate text-sm font-bold">Dugout Turf &amp; Cafe</div>
+              <div class="truncate text-xs text-white/85">Robot Square, MR-9 Ring Road, Indore</div>
+            </div>
+            <span class="shrink-0 rounded-full bg-white/20 px-2.5 py-1 text-xs font-bold backdrop-blur tabular-nums">₹650/hr+</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Venue Picker -->
+    <section class="space-y-3" aria-labelledby="venuesHeading">
+      <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 id="venuesHeading" class="text-lg font-bold tracking-tight text-[var(--foreground)]">Indore grounds &amp; courts</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Tap any venue to inspect live hourly availability below.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="sportFilterPills" class="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5">
+            <button type="button" data-sport="all" class="sport-pill shrink-0 rounded-full border border-[var(--primary)] bg-[var(--primary)] px-3 py-1 text-xs font-semibold text-[var(--primary-foreground)]">All</button>
+            <button type="button" data-sport="football" class="sport-pill shrink-0 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-1 text-xs font-semibold text-[var(--muted-foreground)]">Football</button>
+            <button type="button" data-sport="cricket" class="sport-pill shrink-0 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-1 text-xs font-semibold text-[var(--muted-foreground)]">Box Cricket</button>
+            <button type="button" data-sport="badminton" class="sport-pill shrink-0 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-1 text-xs font-semibold text-[var(--muted-foreground)]">Badminton</button>
+            <button type="button" data-sport="pickleball" class="sport-pill shrink-0 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-1 text-xs font-semibold text-[var(--muted-foreground)]">Pickleball</button>
+          </div>
+          <select id="sortSelect" aria-label="Sort venues" class="rounded-lg border border-[var(--border)] bg-[var(--card)] px-2.5 py-1 text-xs font-semibold text-[var(--foreground)] outline-none">
+            <option value="featured">Recommended</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="availability">Most Slots Open</option>
+            <option value="distance">Nearest</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="venueGrid" class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <!-- Booking Studio -->
+    <section id="bookingStudio" class="space-y-3 pt-1" aria-labelledby="studioHeading">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 id="studioHeading" class="text-lg font-bold tracking-tight text-[var(--foreground)]">Select date &amp; time slots</h2>
+          <p id="studioSub" class="text-xs text-[var(--muted-foreground)]">Pick up to 4 hourly slots per booking.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-xs text-[var(--muted-foreground)]">
+          <span class="inline-flex items-center gap-1.5"><span class="h-3 w-3 rounded border border-[var(--border)] bg-[var(--card)]"></span>Available</span>
+          <span class="inline-flex items-center gap-1.5"><span class="h-3 w-3 rounded border border-[var(--primary)] bg-[var(--primary)]"></span>Selected</span>
+          <span class="inline-flex items-center gap-1.5"><span class="h-3 w-3 rounded border tint-warning"></span>Floodlight rate</span>
+          <span class="inline-flex items-center gap-1.5"><span class="slot-booked-hatch h-3 w-3 rounded border border-[var(--border)]"></span>Booked</span>
+        </div>
+      </div>
+
+      <div class="grid gap-4 lg:grid-cols-12 lg:items-start">
+        <!-- Left: Date + Pitch + Slots -->
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 lg:col-span-8 space-y-4">
+          <div id="selectedVenueBar" class="flex items-center gap-3 border-b border-[var(--card-border)] pb-3.5"></div>
+
+          <!-- Date Strip -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Date</span>
+              <span id="selectedDateLabel" class="text-[var(--muted-foreground)]"></span>
+            </div>
+            <div id="dateStrip" class="no-scrollbar grid grid-cols-7 gap-1.5 overflow-x-auto pb-0.5"></div>
+          </div>
+
+          <!-- Pitch Selector -->
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1 text-xs">
+              <span class="font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Pitch / Court</span>
+              <span id="pitchSpecHint" class="text-[var(--muted-foreground)]"></span>
+            </div>
+            <div id="pitchTabs" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Window Filter -->
+          <div id="windowFilterRow" class="no-scrollbar flex items-center gap-1.5 overflow-x-auto border-b border-[var(--card-border)] pb-3">
+            <button type="button" data-window="all" class="win-pill shrink-0 rounded-full border border-[var(--primary)] bg-[var(--primary)] px-3 py-1 text-xs font-semibold text-[var(--primary-foreground)]">All hours</button>
+            <button type="button" data-window="morning" class="win-pill shrink-0 rounded-full border border-[var(--border)] bg-[var(--background)] px-3 py-1 text-xs font-semibold text-[var(--muted-foreground)]">Morning</button>
+            <button type="button" data-window="afternoon" class="win-pill shrink-0 rounded-full border border-[var(--border)] bg-[var(--background)] px-3 py-1 text-xs font-semibold text-[var(--muted-foreground)]">Afternoon</button>
+            <button type="button" data-window="evening" class="win-pill shrink-0 rounded-full border border-[var(--border)] bg-[var(--background)] px-3 py-1 text-xs font-semibold text-[var(--muted-foreground)]">Evening</button>
+          </div>
+
+          <!-- Slot Grid -->
+          <div id="slotsGroups" class="space-y-4"></div>
+        </div>
+
+        <!-- Right: Summary & Checkout -->
+        <aside id="summaryCard" class="summary-accent rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 lg:col-span-4 lg:sticky lg:top-20 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-[var(--foreground)]">Booking summary</h3>
+            <button id="clearSlotsBtn" type="button" class="hidden text-xs font-semibold text-[var(--error)] hover:underline">Clear</button>
+          </div>
+
+          <div id="summaryVenue" class="border-b border-[var(--card-border)] pb-3"></div>
+          <div id="summarySlotsBox"></div>
+
+          <!-- Add-ons -->
+          <div class="space-y-2 border-t border-[var(--card-border)] pt-3">
+            <span class="block text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Optional add-ons</span>
+            <div id="addonsList" class="space-y-1.5"></div>
+          </div>
+
+          <!-- Promo -->
+          <div class="space-y-1.5">
+            <label for="promoInput" class="block text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Promo code</label>
+            <div class="flex gap-2">
+              <input id="promoInput" type="text" placeholder="FIRST10" autocomplete="off" class="min-w-0 flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-xs uppercase text-[var(--foreground)] outline-none focus:border-[var(--primary)]" />
+              <button id="applyPromoBtn" type="button" class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] hover:border-[var(--primary)]">Apply</button>
+            </div>
+            <p id="promoMsg" class="text-xs min-h-[16px]"></p>
+          </div>
+
+          <!-- Price Breakdown -->
+          <div class="space-y-1.5 border-y border-[var(--card-border)] py-3 text-xs tabular-nums">
+            <div class="flex justify-between text-[var(--muted-foreground)]"><span>Turf / court fee</span><span id="subtotalVal">₹0</span></div>
+            <div id="addonsRow" class="hidden flex justify-between text-[var(--muted-foreground)]"><span>Add-ons</span><span id="addonsVal">₹0</span></div>
+            <div id="discountRow" class="hidden flex justify-between font-semibold text-[var(--success)]"><span>Promo (10%)</span><span id="discountVal">-₹0</span></div>
+            <div class="flex justify-between text-[var(--muted-foreground)]"><span>GST (5%)</span><span id="taxVal">₹0</span></div>
+            <div class="flex justify-between border-t border-dashed border-[var(--border)] pt-2 text-sm font-extrabold text-[var(--foreground)]">
+              <span>Total payable</span><span id="totalVal">₹0</span>
+            </div>
+          </div>
+
+          <!-- Player Form -->
+          <form id="checkoutForm" class="space-y-2.5" novalidate>
+            <label class="block">
+              <span class="block text-xs font-semibold text-[var(--foreground)]">Full name</span>
+              <input id="playerName" type="text" placeholder="e.g., Arjun Mehta" class="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)] outline-none focus:border-[var(--primary)]" />
+              <span id="nameError" class="text-xs text-[var(--error)]"></span>
+            </label>
+            <label class="block">
+              <span class="block text-xs font-semibold text-[var(--foreground)]">Mobile number</span>
+              <input id="playerPhone" type="tel" maxlength="10" placeholder="10-digit mobile number" class="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)] outline-none focus:border-[var(--primary)]" />
+              <span id="phoneError" class="text-xs text-[var(--error)]"></span>
+            </label>
+            <button id="confirmBookingBtn" type="submit" disabled class="cta-emerald mt-1 w-full rounded-xl px-4 py-3 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-45">
+              Select slots to continue
+            </button>
+            <p class="text-center text-xs text-[var(--muted-foreground)]">Pay at venue / UPI on check-in. Free cancellation 4 hrs prior.</p>
+          </form>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Sticky Selection Bar -->
+  <div id="mobileBar" class="hidden fixed inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 border-t border-[var(--border)] bg-[var(--card)] px-4 py-3 shadow-lg lg:hidden">
+    <div>
+      <div id="mobileBarCount" class="text-xs font-semibold text-[var(--muted-foreground)]">0 slots</div>
+      <div id="mobileBarTotal" class="text-base font-extrabold text-[var(--foreground)] tabular-nums">₹0</div>
+    </div>
+    <button id="mobileReviewBtn" type="button" class="rounded-lg bg-[var(--primary)] px-4 py-2 text-xs font-bold text-[var(--primary-foreground)]">Review &amp; Book</button>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="relative w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-2xl space-y-4">
+      <button id="closeConfirmModal" type="button" aria-label="Close" class="absolute right-4 top-4 rounded-full border border-[var(--border)] p-1.5 text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="flex items-center gap-3 pr-8">
+        <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full tint-success text-[var(--success)]">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </span>
+        <div>
+          <h2 id="confirmTitle" class="text-lg font-extrabold text-[var(--foreground)]">Booking confirmed</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Show this pass at ground reception 10 mins early.</p>
+        </div>
+      </div>
+      <div id="confirmTicketContent" class="ticket-box rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4"></div>
+      <div class="flex flex-wrap justify-end gap-2">
+        <button id="downloadIcsBtn" type="button" class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs font-semibold text-[var(--foreground)]">Add .ics</button>
+        <button id="copyPassBtn" type="button" class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs font-semibold text-[var(--foreground)]">Copy Details</button>
+        <button id="viewAllBookingsBtn" type="button" class="rounded-lg bg-[var(--primary)] px-3.5 py-2 text-xs font-semibold text-[var(--primary-foreground)]">My Bookings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Bookings Drawer -->
+  <div id="bookingsDrawer" class="hidden fixed inset-0 z-50 flex justify-end bg-black/55 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="flex h-full w-full max-w-md flex-col border-l border-[var(--border)] bg-[var(--card)] shadow-2xl">
+      <div class="flex items-start justify-between border-b border-[var(--card-border)] p-5">
+        <div>
+          <h2 id="drawerTitle" class="text-lg font-extrabold text-[var(--foreground)]">My Bookings</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Cancel any booking to reopen its time slots immediately.</p>
+        </div>
+        <button id="closeDrawerBtn" type="button" aria-label="Close" class="rounded-full border border-[var(--border)] p-1.5 text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="bookingsList" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full border border-[var(--border)] bg-[var(--card)] px-4 py-2 text-xs font-semibold text-[var(--foreground)] shadow-xl"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
