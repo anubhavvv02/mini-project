@@ -9,7 +9,7 @@ const VENUES = [
     rating: 4.7,
     reviews: 387,
     surface: 'Astro Turf · Football & Cricket',
-    image: 'images/dugout.jpg',
+    image: 'dugout.jpg',
     amenities: ['LED Floodlights', 'Cafe', 'Parking', 'Drinking Water'],
     pitches: [
       { id: 'turf-7v7', name: 'Turf A · 7v7 Full', spec: '105 × 60 ft · 14 players', baseRate: 900, peakRate: 1250 },
@@ -26,7 +26,7 @@ const VENUES = [
     rating: 4.6,
     reviews: 272,
     surface: 'Multi-Sport Artificial Turf',
-    image: 'images/gtturf.jpg',
+    image: 'gtturf.jpg',
     amenities: ['Floodlights', 'Food Court', 'Parking', 'Washroom'],
     pitches: [
       { id: 'gt-a', name: 'Ground A · 7v7 Turf', spec: '100 × 60 ft · 14 players', baseRate: 900, peakRate: 1200 },
@@ -38,12 +38,12 @@ const VENUES = [
     name: 'Freehit Cricket Turf & Cafe',
     sport: 'cricket',
     sportLabel: 'Box Cricket',
-    locality: 'Baap Jee Nagar, Indore',
+    locality: 'Tejaji nagar , Indore',
     distanceKm: 2.1,
     rating: 4.7,
     reviews: 173,
     surface: 'Enclosed Box Cricket Turf',
-    image: 'images/freehit.jpg',
+    image: 'freehit.jpg',
     amenities: ['Overhead Net', 'LED Floodlights', 'Cafe', 'Bats & Stumps'],
     pitches: [
       { id: 'fh-box', name: 'Box Arena A (8v8)', spec: '90 × 45 ft · Floodlit net', baseRate: 750, peakRate: 1050 },
@@ -60,7 +60,7 @@ const VENUES = [
     rating: 4.9,
     reviews: 73,
     surface: 'Night-Lit Enclosed Turf',
-    image: 'images/hbturf.jpg',
+    image: 'hbturf.jpg',
     amenities: ['High Mesh Net', 'Floodlights', 'Parking', 'Seating Dugout'],
     pitches: [
       { id: 'hb-1', name: 'Box 1 · Full Turf', spec: '85 × 44 ft · Late-night play', baseRate: 700, peakRate: 950 },
@@ -77,7 +77,7 @@ const VENUES = [
     rating: 4.0,
     reviews: 23,
     surface: 'Indoor Synthetic Court',
-    image: 'images/solaris.jpg',
+    image: 'solaris.jpg',
     amenities: ['Indoor Hall', 'LED Lighting', 'Parking', 'Changing Room'],
     pitches: [
       { id: 'sol-1', name: 'Court 1 · Synthetic', spec: 'Singles / Doubles · Non-marking', baseRate: 350, peakRate: 500 },
@@ -94,7 +94,7 @@ const VENUES = [
     rating: 4.3,
     reviews: 53,
     surface: 'Outdoor Acrylic Court',
-    image: 'images/elitepb.jpg',
+    image: 'elitepb.jpg',
     amenities: ['Floodlights', 'Paddle Rental', 'Parking', 'Water'],
     pitches: [
       { id: 'ep-a', name: 'Court A · Acrylic', spec: 'Doubles / Singles · Floodlit', baseRate: 400, peakRate: 600 },
